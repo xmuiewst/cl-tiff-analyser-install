@@ -1,7 +1,7 @@
 numpy>=1.26,<3
 scipy>=1.11
 matplotlib>=3.7
-tifffile>=2023.7.10
+tifffile>=2026.11.26
 imagecodecs>=2023.7.10,<=2026.3.6
 pillow>=10.0
 PyQt6>=6.5
