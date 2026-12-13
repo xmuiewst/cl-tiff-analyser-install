@@ -195,7 +195,8 @@ python app.py
 ### 目录结构
 
 ```
-installer.iss        Inno Setup 安装包脚本
+packaging/           构建脚本
+  installer.iss        Inno Setup 安装包定义
 requirements.txt     依赖清单
 environment.yml      conda 环境定义
 app.py               程序入口
@@ -237,7 +238,7 @@ Download `odemis_tiff_analyser_setup.exe` from the release page, run it, and fol
 
 > Reading the source, extending it or embedding it in a pipeline? Use the source repository [odemis-tiff-analyser-python](https://github.com/xmuiewst/odemis-tiff-analyser-python).
 >
-> Building the installer yourself? Inno Setup compiles `installer.iss` against the PyInstaller output; see `.github/workflows/build-portable.yml`.
+> Building the installer yourself? Inno Setup compiles `packaging/installer.iss` against the PyInstaller output; see `.github/workflows/build-portable.yml`.
 
 ### What it does
 
@@ -366,7 +367,8 @@ python app.py
 ### Project layout
 
 ```
-installer.iss        Inno Setup installer script
+packaging/           build scripts
+  installer.iss        Inno Setup installer definition
 requirements.txt     dependency list
 environment.yml      conda environment
 app.py               entry point

@@ -91,7 +91,7 @@ jobs:
             'C:\Program Files\Inno Setup 6\ISCC.exe'
           ) | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $iscc) { throw 'ISCC not found' }
-          & $iscc 'installer.iss'
+          & $iscc 'packaging/installer.iss'
           if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
           Get-ChildItem output
 
