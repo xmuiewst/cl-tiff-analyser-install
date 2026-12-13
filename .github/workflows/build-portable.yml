@@ -62,6 +62,43 @@ jobs:
           }
           python -m PyInstaller @a
 
+      - name: Slim the bundle
+        shell: pwsh
+        run: |
+          $d = 'dist\ODEMIS-Analyser'
+          $qt = Join-Path $d '_internal\PyQt6\Qt6'
+          $qml = Join-Path $qt 'qml'
+          if (Test-Path $qml) { Remove-Item -LiteralPath $qml -Recurse -Force }
+          $keep = @('platforms','imageformats','styles','iconengines')
+          $plug = Join-Path $qt 'plugins'
+          if (Test-Path $plug) {
+            Get-ChildItem -LiteralPath $plug -Directory |
+              Where-Object { $keep -notcontains $_.Name } |
+              Remove-Item -Recurse -Force
+          }
+          $drop = @('Qt6Quick','Qt6Qml','Qt63D','Qt6Multimedia','Qt6WebEngine','Qt6WebView',
+            'Qt6WebChannel','Qt6Pdf','Qt6Charts','Qt6DataVisualization','Qt6Sensors',
+            'Qt6Positioning','Qt6TextToSpeech','Qt6Sql','Qt6Designer','Qt6Help','Qt6Test',
+            'Qt6Bluetooth','Qt6Nfc','Qt6SerialPort','Qt6SerialBus','Qt6RemoteObjects',
+            'Qt6Scxml','Qt6StateMachine','Qt6SpatialAudio','Qt6Graphs','Qt6VirtualKeyboard',
+            'Qt6HttpServer','Qt6Location','Qt6Organizer','Qt6Labs','Qt6ShaderTools',
+            'Qt6WebSockets','Qt6DBus')
+          $bin = Join-Path $qt 'bin'
+          if (Test-Path $bin) {
+            Get-ChildItem -LiteralPath $bin -File -Filter '*.dll' | ForEach-Object {
+              foreach ($pat in $drop) {
+                if ($_.Name -like ($pat + '*.dll')) { Remove-Item -LiteralPath $_.FullName -Force; break }
+              }
+            }
+            foreach ($t in @('avcodec-63.dll','avformat-63.dll','avutil-61.dll','swresample-7.dll','swscale-10.dll')) {
+              $p = Join-Path $bin $t
+              if (Test-Path $p) { Remove-Item -LiteralPath $p -Force }
+            }
+          }
+          $k = Join-Path $d '_internal\krb5_64.dll'
+          if (Test-Path $k) { Remove-Item -LiteralPath $k -Force }
+          $mb = [math]::Round((Get-ChildItem -LiteralPath $d -Recurse -File | Measure-Object Length -Sum).Sum/1MB, 1)
+          Write-Output "slimmed to $mb MB"
       - name: Verify bundled build
         shell: pwsh
         run: |
