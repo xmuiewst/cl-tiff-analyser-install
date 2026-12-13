@@ -17,8 +17,10 @@ AppSupportURL={#AppURL}
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
+DisableDirPage=no
+AllowNoIcons=yes
 OutputDir=output
-OutputBaseFilename=odemis_tiff_analyser_setup_v{#AppVersion}
+OutputBaseFilename=odemis_tiff_analyser_setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -40,6 +42,7 @@ Source: "dist\ODEMIS-Analyser\*"; DestDir: "{app}"; Flags: ignoreversion recurse
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"
+Name: "{group}\Uninstall {#AppName}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Run]

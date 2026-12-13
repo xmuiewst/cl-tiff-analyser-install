@@ -1,25 +1,29 @@
 <p align="center">
-  <img src="assets/icon-256.png" width="110" alt="ODEMIS TIFF Analyser">
+  <img src="assets/icon-256.png" width="96" alt="ODEMIS TIFF Analyser">
 </p>
 
-# ODEMIS TIFF Analyser
+<h1 align="center">ODEMIS TIFF Analyser</h1>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078d4.svg)]()
-[![Version](https://img.shields.io/badge/Version-1.0-success.svg)]()
+<p align="center">
+  读取、浏览、分析并回写 <b>ODEMIS / Delmic SPARC</b> 阴极发光（CL）光谱 TIFF 的桌面工具<br>
+  <sub>A desktop tool for ODEMIS / Delmic SPARC cathodoluminescence spectral TIFF files</sub>
+</p>
 
-读取、浏览、分析并回写 **ODEMIS / Delmic SPARC** 阴极发光（CL）光谱 TIFF 的桌面工具。
+<p align="center">
+  <a href="https://github.com/xmuiewst/odemis-tiff-analyser-install/releases/latest/download/odemis_tiff_analyser_setup.exe">
+    <img src="https://img.shields.io/badge/Download-Windows_installer_(64_MB)-2e7dff?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows">
+  </a>
+</p>
 
-本仓库是**安装版**：下载后双击 `install.bat` 即可完成安装，无需手动配置 Python 环境。
-
-> 需要阅读源码、二次开发或嵌入其他流程？请看源码仓库 [odemis-tiff-analyser-python](https://github.com/xmuiewst/odemis-tiff-analyser-python)。
->
-> 目标机器不能安装 Python？下载 Releases 里的 **便携版 zip**，解压后直接双击 `ODEMIS-Analyser.exe`。
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT"></a>
+  <a href="https://github.com/xmuiewst/odemis-tiff-analyser-install/releases"><img src="https://img.shields.io/github/v/release/xmuiewst/odemis-tiff-analyser-install?label=version" alt="Version"></a>
+  <a href="https://github.com/xmuiewst/odemis-tiff-analyser-install/releases"><img src="https://img.shields.io/github/downloads/xmuiewst/odemis-tiff-analyser-install/total?label=downloads&color=success" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078d4.svg" alt="Platform">
+</p>
 
 ![界面预览](docs/screenshot.png)
 
-*主图显示峰值波长（可见光真彩映射），右上为双峰拟合结果，左下为高斯半高宽分布，右下为 ROI 平均光谱*
 
 [中文](#中文) · [English](#english)
 
@@ -76,29 +80,34 @@ ODEMIS 把一次 CL 采集写成多页 OME-TIFF：一张合成预览图、一张
 | 网络 | 首次安装需联网下载依赖 |
 
 
-### 两种安装方式
+### 安装
 
-| | 安装包（推荐）| 便携版 |
-| --- | --- | --- |
-| 文件 | `odemis_tiff_analyser_setup_v1.1.exe` | `ODEMIS-Analyser-portable.zip` |
-| 体积 | 66 MB | 103 MB |
-| 安装 | 双击，下一步到底 | 解压后双击 exe |
-| 快捷方式 | 自动创建开始菜单与桌面图标 | 无 |
-| 卸载 | 设置 → 应用 → 卸载 | 删除文件夹 |
-| 需要管理员 | **不需要** | 不需要 |
+点上面的蓝色按钮，或直接从 [Releases](https://github.com/xmuiewst/odemis-tiff-analyser-install/releases/latest) 下载 `odemis_tiff_analyser_setup.exe`（约 64 MB）。
 
-安装包装到 `%LOCALAPPDATA%\Programs\ODEMIS TIFF Analyser`，全程不弹 UAC。
-### 从源码安装
+双击运行，向导会依次询问：
 
-1. 点右上角 `Code` → `Download ZIP`，或 `git clone https://github.com/xmuiewst/odemis-tiff-analyser-install.git`
-2. 解压到路径简洁的位置，例如 `D:\ODEMIS-Analyser`
-3. 双击 `install.bat`，等待依赖下载完成（约 2–5 分钟）
+1. **安装位置** —— 默认 `%LOCALAPPDATA%\Programs\ODEMIS TIFF Analyser`，可点「浏览」改到任意盘
+2. **附加图标** —— 是否创建桌面快捷方式（开始菜单项始终创建）
+3. **完成** —— 可直接勾选启动
 
-安装脚本依次完成：检测 Python → 创建本地 `.venv` → 安装依赖 → 桌面创建快捷方式。**不改动系统 Python，不写注册表**，全部文件都在本目录内。
+安装包自带 Python 运行时、Qt 和全部科学计算依赖，**目标机器不需要预装任何东西**，也不需要管理员权限，全程不弹 UAC。
+
+| | |
+| --- | --- |
+| 体积 | 64 MB（安装后约 255 MB）|
+| 安装位置 | 可自选，默认在用户目录下 |
+| 卸载 | 「设置 → 应用和功能」中找到 ODEMIS TIFF Analyser，或从开始菜单运行卸载项 |
+| 自动更新 | 支持，启动时检查新版本并可原地升级 |
+
+**系统要求**：Windows 10 1809 或更高 / Windows 11，64 位，CPU 支持 SSE4.2。
+
+### 从源码运行
+
+
 
 ### 使用
 
-双击桌面快捷方式 **ODEMIS TIFF Analyser**，或运行 `run.bat`。点 `Import TIFF` 载入 `.ome.tiff` 文件。
+从开始菜单或桌面快捷方式启动。点 `Import TIFF` 载入 `.ome.tiff` 文件。
 
 界面分四个面板：左上主图、右上点光谱、左下 ROI 图、右下 ROI 光谱。每张图下方有独立的七映射按钮、半高宽算法下拉、颜色轴下拉与导出菜单。
 
@@ -112,56 +121,6 @@ ODEMIS 把一次 CL 采集写成多页 OME-TIFF：一张合成预览图、一张
 
 
 
-### 便携版（免 Python）
-
-如果目标机器不能安装 Python，到 [Releases](https://github.com/xmuiewst/odemis-tiff-analyser-install/releases) 下载 `ODEMIS-Analyser-portable.zip`，解压后双击 `ODEMIS-Analyser.exe` 即可运行。
-
-**目标机器不需要安装 Python**，也不需要 Visual C++ 运行库、Qt 或任何科学计算包——这些都已经打包在 `_internal` 目录里。
-
-| 项目 | 说明 |
-| --- | --- |
-| 解压后体积 | 约 255 MB（约 2200 个文件）|
-| 压缩包 | 约 103 MB |
-| 首次启动 | 2–4 秒 |
-| 需要安装 | 无 |
-
-**系统要求**（这是硬性下限）：
-
-- Windows 10 1809 或更高 / Windows 11，64 位
-- CPU 支持 SSE4.2（2010 年后的处理器基本都满足）
-- 不需要管理员权限，解压到任意可写目录即可
-
-> Qt 6 需要 Windows 10 1809+，Windows 7/8 无法运行，这一点无法绕过。
-
-#### 打不开时先自检
-
-便携版内置了依赖自检。在解压目录打开命令行执行：
-
-```bash
-ODEMIS-Analyser.exe --selftest
-```
-
-会弹出检查结果，同时写入 `selftest-report.txt`。逐项确认 numpy、scipy、tifffile、imagecodecs、LZW 读写、matplotlib、Pillow 是否正常：
-
-```
-OK    numpy   numpy 2.4.6
-OK    scipy   scipy ok
-OK    tifffile   tifffile 2026.3.3
-OK    imagecodecs   imagecodecs 2026.3.6
-OK    LZW write and read   LZW write and read ok
-OK    matplotlib   matplotlib 3.11.2
-OK    Pillow   Pillow ok
-
-passed 8/8
-```
-
-也可以指定一个文件一并测试读取：
-
-```bash
-ODEMIS-Analyser.exe --selftest D:\data\scan.ome.tiff
-```
-
-如果全部 OK 但界面仍打不开，通常是显卡驱动问题，可尝试设置环境变量 `QT_OPENGL=software` 后重新启动。
 ### 参数速查
 
 | 参数 | 位置 | 范围 | 默认 |
@@ -193,14 +152,11 @@ ODEMIS-Analyser.exe --selftest D:\data\scan.ome.tiff
 到 https://www.python.org/downloads/ 下载安装，安装时**务必勾选 “Add python.exe to PATH”**。
 
 **依赖下载失败**
-网络问题。删除 `.venv` 后重新运行 `install.bat`，或手动换镜像：
+网络问题。重新运行安装包，或用 pip 手动装到源码目录：
 
 ```bash
 .venv\Scripts\python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
-
-**双击 run.bat 一闪而过**
-尚未安装。先运行 `install.bat`。
 
 **启动后界面空白或字体异常**
 系统缺少中文字体。安装微软雅黑或任意中文字体后重启程序。
@@ -212,7 +168,7 @@ ODEMIS-Analyser.exe --selftest D:\data\scan.ome.tiff
 .venv\Scripts\python.exe -m pip install "imagecodecs<=2026.3.6"
 ```
 
-或删除 `.venv` 后重新运行 `install.bat`。
+或重新运行安装包。
 
 **导入文件报 `requires the 'imagecodecs' package`**
 依赖未装全。删除 `.venv` 重新安装。
@@ -228,7 +184,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-或用 conda：
+或用 conda（仅开发环境）：
 
 ```bash
 conda env create -f environment.yml
@@ -239,9 +195,7 @@ python app.py
 ### 目录结构
 
 ```
-install.bat          一键安装
-run.bat              启动程序
-uninstall.bat        卸载
+installer.iss        Inno Setup 安装包脚本
 requirements.txt     依赖清单
 environment.yml      conda 环境定义
 app.py               程序入口
@@ -267,7 +221,7 @@ docs/                文档资源
 
 ### 卸载
 
-运行 `uninstall.bat`，删除虚拟环境与桌面快捷方式。源码保留，可随时重新安装。
+在「设置 → 应用和功能」中找到 ODEMIS TIFF Analyser 并卸载，或从开始菜单运行 **Uninstall ODEMIS TIFF Analyser**，也可以直接双击安装目录里的 `unins000.exe`。
 
 ### 许可
 
@@ -279,11 +233,11 @@ MIT，见 [LICENSE](LICENSE)。
 
 A desktop tool for reading, exploring, analysing and writing back **ODEMIS / Delmic SPARC** cathodoluminescence spectral TIFF files.
 
-This repository is the **installable distribution**: download it and double-click `install.bat`. No manual Python setup required.
+Download `odemis_tiff_analyser_setup.exe` from the release page, run it, and follow the wizard. Nothing needs to be installed beforehand.
 
 > Reading the source, extending it or embedding it in a pipeline? Use the source repository [odemis-tiff-analyser-python](https://github.com/xmuiewst/odemis-tiff-analyser-python).
 >
-> Cannot install Python on the target machine? Download the **portable zip** from Releases and double-click `ODEMIS-Analyser.exe`.
+> Building the installer yourself? Inno Setup compiles `installer.iss` against the PyInstaller output; see `.github/workflows/build-portable.yml`.
 
 ### What it does
 
@@ -334,15 +288,12 @@ This tool parses that structure, recovers the axis, and builds per-pixel maps, f
 
 ### Install
 
-1. Click `Code` → `Download ZIP`, or `git clone https://github.com/xmuiewst/odemis-tiff-analyser-install.git`
-2. Extract somewhere with a plain path, for example `D:\ODEMIS-Analyser`
-3. Double-click `install.bat` and wait for the dependencies (2-5 minutes)
 
-The script detects Python, creates a local `.venv`, installs the dependencies and adds a desktop shortcut. It **never touches the system Python and writes no registry entries**; everything stays inside this folder.
+
 
 ### Usage
 
-Double-click the **ODEMIS TIFF Analyser** shortcut, or run `run.bat`. Click `Import TIFF` to load a `.ome.tiff` file.
+Launch from the start menu or the desktop shortcut. Click `Import TIFF` to load a `.ome.tiff` file.
 
 The window is four panels: main map, point spectrum, ROI map, ROI spectrum. Each map carries its own seven mapping buttons, FWHM dropdown, colour-axis dropdown and export menu.
 
@@ -356,44 +307,6 @@ The window is four panels: main map, point spectrum, ROI map, ROI spectrum. Each
 
 
 
-### Portable build (no Python)
-
-If the target machine cannot install Python, grab `ODEMIS-Analyser-portable.zip` from [Releases](https://github.com/xmuiewst/odemis-tiff-analyser-install/releases) and double-click `ODEMIS-Analyser.exe`.
-
-**The target machine needs no Python**, no Visual C++ runtime, no Qt and no scientific stack — everything ships inside `_internal`.
-
-| Item | Value |
-| --- | --- |
-| Unpacked | about 255 MB, roughly 2200 files |
-| Archive | about 103 MB |
-| Cold start | 2-4 seconds |
-| Installation | none |
-
-**System requirements** (hard floor):
-
-- Windows 10 1809 or newer / Windows 11, 64-bit
-- CPU with SSE4.2 (every processor from roughly 2010 onward)
-- No administrator rights; extract to any writable folder
-
-> Qt 6 requires Windows 10 1809 or newer. Windows 7 and 8 cannot run it, and that cannot be worked around.
-
-#### Self-test when it will not open
-
-The portable build carries a dependency check. From a command prompt in the extracted folder:
-
-```bash
-ODEMIS-Analyser.exe --selftest
-```
-
-It shows the result in a dialog and writes `selftest-report.txt`. Each line confirms one component: numpy, scipy, tifffile, imagecodecs, an LZW write/read round-trip, matplotlib and Pillow.
-
-Add a path to also test reading a real file:
-
-```bash
-ODEMIS-Analyser.exe --selftest D:\data\scan.ome.tiff
-```
-
-If everything passes but the window stays hidden, it is usually a graphics driver issue; try setting `QT_OPENGL=software` before launching.
 ### Parameter reference
 
 | Parameter | Location | Range | Default |
@@ -423,13 +336,11 @@ Checked field by field against an instrument file: page count, series layout, pa
 
 **"No Python 3.11 or newer found"** — install from https://www.python.org/downloads/ and tick *Add python.exe to PATH* during setup.
 
-**Dependency download fails** — network issue. Delete `.venv` and run `install.bat` again, or use a mirror:
+**Dependency download fails** — network issue. Re-run the installer, or install from source with a mirror:
 
 ```bash
 .venv\Scripts\python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
-
-**run.bat closes immediately** — not installed yet; run `install.bat` first.
 
 **Blank window or broken fonts** — the system lacks CJK fonts. Install one and restart.
 
@@ -455,9 +366,7 @@ python app.py
 ### Project layout
 
 ```
-install.bat          one-click installer
-run.bat              launch the app
-uninstall.bat        remove the environment
+installer.iss        Inno Setup installer script
 requirements.txt     dependency list
 environment.yml      conda environment
 app.py               entry point
@@ -483,7 +392,7 @@ docs/                documentation assets
 
 ### Uninstall
 
-Run `uninstall.bat` to remove the virtual environment and the desktop shortcut. The source stays in place, so you can reinstall at any time.
+Uninstall from Settings → Apps → Installed apps, from the **Uninstall ODEMIS TIFF Analyser** entry in the start menu, or by running `unins000.exe` in the install directory.
 
 
 ### Security and integrity
@@ -493,10 +402,10 @@ Run `uninstall.bat` to remove the virtual environment and the desktop shortcut. 
 **Verifying a download**: the release asset carries a SHA256 you can check locally:
 
 ```powershell
-Get-FileHash .\ODEMIS-Analyser-portable.zip -Algorithm SHA256
+Get-FileHash .\odemis_tiff_analyser_setup.exe -Algorithm SHA256
 ```
 
-**About code signing**: the portable build is **not signed**, so SmartScreen may warn about an unknown publisher on first run. That is not a security defect, but it does reduce confidence in the file's origin; rely on the SHA256 above.
+**About code signing**: the installer is **not signed**, so SmartScreen may warn about an unknown publisher on first run. That is not a security defect, but it does reduce confidence in the file's origin; rely on the SHA256 above.
 
 **Enabled in this repository**:
 
