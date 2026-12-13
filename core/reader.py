@@ -1,5 +1,6 @@
 from __future__ import annotations
 import re
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -165,7 +166,7 @@ def fallback_wavelengths(xml_text: str, count: int) -> tuple[np.ndarray, list[st
             start = float(match.group(1))
             stop = float(match.group(2))
         except ValueError:
-            start = 0.0
+            start = stop = 0.0
         if start > 0 and stop > start:
             warnings.append('Axis rebuilt from an explicit start-end nm range.')
             return np.linspace(start, stop, count), warnings

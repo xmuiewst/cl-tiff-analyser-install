@@ -1,6 +1,4 @@
 from __future__ import annotations
-
-import contextlib
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -48,28 +46,38 @@ def _instrument_parameters(extra_settings: str) -> dict:
     camera = data.get('Spectral Camera', {})
     exposure = camera.get('exposureTime')
     if isinstance(exposure, list) and exposure and exposure[0] is not None:
-        with contextlib.suppress(TypeError, ValueError):
+        try:
             params['exposure_time'] = float(exposure[0])
+        except (TypeError, ValueError):
+            pass
     binning = camera.get('binning')
     if isinstance(binning, list) and binning and isinstance(binning[0], list):
-        with contextlib.suppress(TypeError, ValueError, IndexError):
+        try:
             params['binning'] = f'{int(binning[0][0])}x{int(binning[0][1])}'
+        except (TypeError, ValueError, IndexError):
+            pass
     gain = camera.get('gain')
     if isinstance(gain, list) and gain and gain[0] is not None:
-        with contextlib.suppress(TypeError, ValueError):
+        try:
             params['gain'] = float(gain[0])
+        except (TypeError, ValueError):
+            pass
     rate = camera.get('readoutRate')
     if isinstance(rate, list) and rate and rate[0] is not None:
-        with contextlib.suppress(TypeError, ValueError):
+        try:
             params['readout_rate'] = float(rate[0])
+        except (TypeError, ValueError):
+            pass
     stage = data.get('Sample Stage', {})
     position = stage.get('position')
     if isinstance(position, list) and position and isinstance(position[0], dict):
         for axis, key in (('x', 'position_x'), ('y', 'position_y')):
             value = position[0].get(axis)
             if value is not None:
-                with contextlib.suppress(TypeError, ValueError):
+                try:
                     params[key] = float(value)
+                except (TypeError, ValueError):
+                    pass
     return params
 def _channel_block(image_index: int, channel_index: int, image_name: str,
                    wavelength: float, detector_id: str, binning: str,

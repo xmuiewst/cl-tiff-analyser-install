@@ -1,7 +1,7 @@
 from __future__ import annotations
 import numpy as np
 from PyQt6.QtCore import pyqtSignal
-from PyQt6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 from core.fitting import fit_multi_peak
 from .theme import PLOT_ACCENT, PLOT_RAW
 from .widgets import PlotCanvas
