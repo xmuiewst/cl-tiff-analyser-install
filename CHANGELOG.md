@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-13
+
+### Added
+
+- Light theme and a Follow system option under View - Theme. The choice is
+  stored in the settings file and the system option tracks Windows live.
+- Line scan save now writes all three figures (intensity, peak and centroid
+  drift, spectral waterfall) instead of only the first.
+
+### Changed
+
+- The stylesheet is a template whose colours come from a palette, so widgets,
+  plot backgrounds and tick colours change together.
+
 ## [1.2.0] - 2026-12-13
 
 ### Added
