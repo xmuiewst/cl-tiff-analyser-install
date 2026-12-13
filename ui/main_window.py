@@ -648,7 +648,6 @@ class MainWindow(QMainWindow):
             self._status('Denoise off')
             return
         self._status('Denoising...')
-        QApplication_process = None
         try:
             from PyQt6.QtWidgets import QApplication
             QApplication.processEvents()
@@ -825,25 +824,6 @@ class MainWindow(QMainWindow):
             RoiAverageDialog(self.data.wavelengths, mean_spectrum,
                              min_spectrum, max_spectrum, bounds,
                              self.data.axis_label, self).exec()
-            return
-            cube = self._working_cube()
-            bounds = clamp_bounds(self.roi_points[0], self.roi_points[1],
-                                  cube.shape[0], cube.shape[1])
-            sub = crop_cube(cube, bounds).astype(np.float64)
-            mean_spectrum = sub.mean(axis=(0, 1))
-            fit = fit_multi_peak(self.data.wavelengths, mean_spectrum, 'gaussian', 4)
-            lines = [f'ROI {bounds.rows} x {bounds.cols} px',
-                     f'Bands: {self.data.num_wavelengths}',
-                     f'Axis: {self.data.wavelengths.min():.2f} - '
-                     f'{self.data.wavelengths.max():.2f} nm']
-            if fit.valid:
-                lines.append(f'Fit: {len(fit.peaks)} peaks, R2 {fit.rsquare:.4f}')
-                for index, peak in enumerate(fit.peaks):
-                    lines.append(f'  P{index + 1}: {peak.centre:.1f} nm, '
-                                 f'FWHM {peak.fwhm:.1f} nm, amp {peak.amplitude:.0f}')
-            else:
-                lines.append('Fit failed for this spectrum.')
-            QMessageBox.information(self, 'ROI average spectrum', '\n'.join(lines))
             return
         if key == 'linescan':
             if self.data is None:

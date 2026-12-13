@@ -256,7 +256,6 @@ def fit_multi_peak(x: np.ndarray, y: np.ndarray, model: str = 'gaussian',
     shape = _shape(model)
     min_width = span / max(1, x.size)
     max_width = span * MAX_WIDTH_FRACTION
-    span_total = max(float(np.sum((y - y.mean()) ** 2)), np.finfo(float).eps)
     n = x.size
     best = None
     best_bic = float('inf')

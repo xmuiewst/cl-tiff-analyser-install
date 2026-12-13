@@ -146,7 +146,7 @@ def _run_selftest() -> int:
 
     print(report)
 
-    app = QApplication.instance() or QApplication(sys.argv)
+    QApplication.instance() or QApplication(sys.argv)
     text = report + (chr(10) + chr(10) + 'Saved to ' + str(out) if out else '')
     QMessageBox.information(None, 'Self test', text)
 

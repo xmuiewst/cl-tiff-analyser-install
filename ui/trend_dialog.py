@@ -103,8 +103,6 @@ class TrendDialog(QDialog):
             return
         array = np.asarray(self.points, dtype=float)
         x_values = array[:, 0]
-        peak_nm = array[:, 1]
-        fwhm_nm = array[:, 2]
         energy = array[:, 3]
         intensity = array[:, 4]
         axes.plot(x_values, energy, 'o', markersize=7, color=PLOT_ACCENT,
