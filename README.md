@@ -472,6 +472,27 @@ docs/                documentation assets
 
 Run `uninstall.bat` to remove the virtual environment and the desktop shortcut. The source stays in place, so you can reinstall at any time.
 
+
+### Security and integrity
+
+**Reporting a vulnerability**: use [private vulnerability reporting](https://github.com/xmuiewst/odemis-tiff-analyser-install/security/advisories/new), not a public issue. See [SECURITY.md](SECURITY.md).
+
+**Verifying a download**: the release asset carries a SHA256 you can check locally:
+
+```powershell
+Get-FileHash .\ODEMIS-Analyser-portable.zip -Algorithm SHA256
+```
+
+**About code signing**: the portable build is **not signed**, so SmartScreen may warn about an unknown publisher on first run. That is not a security defect, but it does reduce confidence in the file's origin; rely on the SHA256 above.
+
+**Enabled in this repository**:
+
+| Mechanism | Status |
+| --- | --- |
+| Dependabot alerts and automated fixes | enabled |
+| CodeQL static analysis (Python, security-and-quality) | enabled |
+| Secret scanning with push protection | enabled |
+| Private vulnerability reporting | enabled |
 ### License
 
 MIT, see [LICENSE](LICENSE).
