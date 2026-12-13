@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-13
+
+### Changed
+
+- The export menu dropped from four entries to two. Image or data stays as it
+  was; the three TIFF variants collapsed into Export as OME-TIFF, which asks
+  whether to write the full acquisition, the ROI with SEM layers, or the ROI
+  spectrum alone, and shows the shape and page count of each choice.
+
 ## [1.5.0] - 2026-12-13
 
 ### Changed
