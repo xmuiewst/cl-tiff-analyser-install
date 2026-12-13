@@ -82,6 +82,27 @@ jobs:
           "SHA256 $h" | Out-File -FilePath 'ODEMIS-Analyser-portable.zip.sha256' -Encoding ascii
           Get-Content 'ODEMIS-Analyser-portable.zip.sha256'
 
+      - name: Build installer with Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup --yes --no-progress | Out-Null
+          $iscc = @(
+            'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
+            'C:\Program Files\Inno Setup 6\ISCC.exe'
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw 'ISCC not found' }
+          & $iscc 'installer.iss'
+          if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
+          Get-ChildItem output
+
+      - name: Checksum installer
+        shell: pwsh
+        run: |
+          Get-ChildItem output -Filter '*.exe' | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$($_.Name) $h" | Out-File -FilePath "$($_.FullName).sha256" -Encoding ascii
+            Get-Content "$($_.FullName).sha256"
+          }
       - name: Upload unsigned artifact
         uses: actions/upload-artifact@v4
         with:
@@ -89,3 +110,5 @@ jobs:
           path: |
             ODEMIS-Analyser-portable.zip
             ODEMIS-Analyser-portable.zip.sha256
+            output/*.exe
+            output/*.sha256

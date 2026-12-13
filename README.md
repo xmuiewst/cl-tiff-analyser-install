@@ -75,7 +75,20 @@ ODEMIS 把一次 CL 采集写成多页 OME-TIFF：一张合成预览图、一张
 | 磁盘空间 | 约 700 MB |
 | 网络 | 首次安装需联网下载依赖 |
 
-### 安装
+
+### 两种安装方式
+
+| | 安装包（推荐）| 便携版 |
+| --- | --- | --- |
+| 文件 | `odemis_tiff_analyser_setup_v1.1.exe` | `ODEMIS-Analyser-portable.zip` |
+| 体积 | 66 MB | 103 MB |
+| 安装 | 双击，下一步到底 | 解压后双击 exe |
+| 快捷方式 | 自动创建开始菜单与桌面图标 | 无 |
+| 卸载 | 设置 → 应用 → 卸载 | 删除文件夹 |
+| 需要管理员 | **不需要** | 不需要 |
+
+安装包装到 `%LOCALAPPDATA%\Programs\ODEMIS TIFF Analyser`，全程不弹 UAC。
+### 从源码安装
 
 1. 点右上角 `Code` → `Download ZIP`，或 `git clone https://github.com/xmuiewst/odemis-tiff-analyser-install.git`
 2. 解压到路径简洁的位置，例如 `D:\ODEMIS-Analyser`
