@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-13
+
+### Fixed
+
+- Updating no longer leaves the application closed. The installer ran with
+  /VERYSILENT and installer.iss passes skipifsilent on its launch entry, so the
+  new build was installed but never started. The generated batch script now waits
+  for this process to exit, installs, then relaunches the executable in the
+  directory it came from.
+- The wait loop had no exit. If another instance held the executable the script
+  would spin forever; it now gives up after sixty seconds and installs anyway.
+
 ## [1.3.0] - 2026-12-13
 
 ### Added
