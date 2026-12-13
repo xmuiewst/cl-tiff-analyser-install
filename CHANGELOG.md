@@ -4,6 +4,36 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-13
+
+### Changed
+
+- Band sliders are roughly seven times more responsive. Band sums now come from
+  a cached running sum instead of re-slicing the cube, the ROI average spectrum
+  is no longer recomputed when only the band changes, and colormap lookup uses a
+  256-entry table instead of per-pixel matplotlib calls. A full refresh fell from
+  about 150 ms to 7 ms and the throttle dropped from 120 ms to 16 ms.
+
+### Fixed
+
+- Switching the display to a SEM survey, concurrent or composited image left the
+  ROI rectangle on screen and still routed clicks into pixel selection, so a click
+  on a 384x512 micrograph was read as a coordinate in the 75x75 spectral cube.
+  Those layers now clear the overlays and ignore clicks entirely.
+- Starting an ROI or line scan while a SEM layer was showing now switches back to
+  a band image first.
+- A dead code path left behind by the ROI average refactor was removed, along with
+  several unused imports and locals.
+
+### Added
+
+- In-app update flow: checks the GitHub releases API on a background thread,
+  shows the release notes, offers a day/week/month snooze, downloads with progress
+  and replaces the installation in place through a detached batch script.
+- The portable build self-tests with `--selftest` and writes `selftest-report.txt`.
+- GitHub Actions builds the portable archive, runs the self-test and publishes the
+  SHA256, which is the prerequisite for code signing.
+
 ## [1.0.0] - 2026-12-11
 
 First public release.
