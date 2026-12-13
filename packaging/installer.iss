@@ -44,6 +44,7 @@ Source: "..\dist\ODEMIS-Analyser\*"; DestDir: "{app}"; Flags: ignoreversion recu
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"
 Name: "{group}\Uninstall {#AppName}"; Filename: "{uninstallexe}"
+Name: "{app}\Uninstall"; Filename: "{uninstallexe}"; IconFilename: "{app}\{#AppExeName}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Run]
