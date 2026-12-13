@@ -183,3 +183,4 @@ On a real 1027-page acquisition: 1024 bands across 283.04-714.67 nm, peak
 wavelength 362.6-607.9 nm, worst half-maximum FWHM 63.06 nm, Gaussian 60.88 nm,
 Lorentzian 107.52 nm. Exported OME-TIFF compared field by field against an
 instrument file: page count, series layout, page names and pixel data identical.
+
