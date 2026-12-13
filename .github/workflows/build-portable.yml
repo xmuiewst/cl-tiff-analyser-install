@@ -36,6 +36,7 @@ jobs:
         shell: pwsh
         run: |
           $root = (Get-Location).Path
+          $assetsArg = (Join-Path $root 'assets') + ';assets'
           $a = @(
             (Join-Path $root 'app.py'),
             '--name', 'ODEMIS-Analyser',
@@ -44,7 +45,7 @@ jobs:
             '--workpath', (Join-Path $root 'build'),
             '--specpath', (Join-Path $root 'build'),
             '--icon', (Join-Path $root 'assets/app.ico'),
-            '--add-data', (Join-Path $root 'assets') + ';assets',
+            '--add-data', $assetsArg,
             '--hidden-import', 'matplotlib.backends.backend_qtagg',
             '--hidden-import', 'matplotlib.backends.backend_agg',
             '--hidden-import', 'imagecodecs',
