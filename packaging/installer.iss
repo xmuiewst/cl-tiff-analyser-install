@@ -1,7 +1,7 @@
 ﻿; ODEMIS TIFF Analyser installer
 
 #define AppName "ODEMIS TIFF Analyser"
-#define AppVersion "2.7"
+#define AppVersion "2.8"
 #define AppPublisher "Wang Sentong, Xiamen University"
 #define AppURL "https://github.com/xmuiewst/odemis-tiff-analyser-install"
 #define AppExeName "ODEMIS-Analyser.exe"
