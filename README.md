@@ -1,24 +1,40 @@
-# odemis-tiff-analyser-python
+<p align="center">
+  <img src="assets/icon-256.png" width="96" alt="ODEMIS TIFF Analyser">
+</p>
 
-读取、浏览、分析并回写 **ODEMIS / Delmic SPARC** 阴极发光（CL）光谱 TIFF 的桌面工具。
+<h1 align="center">odemis-tiff-analyser-python</h1>
+
+<p align="center">
+  读取、浏览、分析并回写 <b>ODEMIS / Delmic SPARC</b> 阴极发光（CL）光谱 TIFF 的桌面工具<br>
+  <sub>Source repository — a desktop tool for ODEMIS / Delmic SPARC cathodoluminescence spectral TIFF files</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/xmuiewst/odemis-tiff-analyser-install/releases/latest/download/odemis_tiff_analyser_setup.exe">
+    <img src="https://img.shields.io/badge/Download-Windows_installer_(66_MB)-2e7dff?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows">
+  </a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776ab.svg?logo=python&logoColor=white" alt="Python 3.11+"></a>
+  <a href="https://github.com/xmuiewst/odemis-tiff-analyser-install/releases"><img src="https://img.shields.io/github/v/release/xmuiewst/odemis-tiff-analyser-install?label=version" alt="Version"></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078d4.svg" alt="Platform">
+</p>
 
 > **普通用户请用安装版**：[odemis-tiff-analyser-install](https://github.com/xmuiewst/odemis-tiff-analyser-install) —— 双击即可安装，无需配置 Python。
 >
 > **本仓库**面向需要阅读源码、二次开发或嵌入自有流程的开发者。
 
-A desktop tool for reading, exploring, analysing and writing back ODEMIS / Delmic SPARC cathodoluminescence spectral TIFF files.
-
 > **End users: use the installer** — [odemis-tiff-analyser-install](https://github.com/xmuiewst/odemis-tiff-analyser-install), double-click and go, no Python setup.
 >
 > **This repository** is for reading the source, extending it, or embedding it in a pipeline.
 
-[中文文档](#中文文档) · [English](#english)
-
-**版本 1.0** · PyQt6 深色界面 · MIT
-
-![界面预览](gui-preview.png)
+![界面预览](docs/screenshot.png)
 
 *主图显示 Peak Wavelength（可见光真彩），ROI 图显示 FWHM，右上光谱处于拟合模式*
+
+[中文文档](#中文文档) · [English](#english)
 
 ---
 
@@ -265,7 +281,7 @@ PCA 4 comp (99.82% var): mean 9.70 counts, max 1618, 92.8% samples altered
 | 选项 | 产物 |
 | --- | --- |
 | `-- Export --` | 占位项，执行后自动回到这里 |
-| `Image or data...` | PNG / MAT / CSV 等 |
+| `Image or data...` | PNG（带标题、µm 坐标轴和色标条，300 dpi）/ MAT / CSV 等 |
 | `ODEMIS OME-TIFF...` | **完整四图像，ODEMIS 可打开** |
 | `Cropped TIFF...` | 仅 ROI 的裁剪立方体，轻量 |
 
@@ -562,7 +578,7 @@ Right column `Analysis` -> `Trend / fit panel` -> `Open`.
 | Option | Output |
 | --- | --- |
 | `-- Export --` | Placeholder, restored after each action |
-| `Image or data...` | PNG / MAT / CSV |
+| `Image or data...` | PNG (title, µm axes and colour bar, 300 dpi) / MAT / CSV |
 | `ODEMIS OME-TIFF...` | **Full four-image layout that ODEMIS can open** |
 | `Cropped TIFF...` | ROI cube only, lightweight |
 
