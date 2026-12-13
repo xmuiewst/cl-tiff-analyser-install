@@ -4,6 +4,25 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-13
+
+### Added
+
+- A ROI OME-TIFF export that keeps the complete SEM stack. The preview, survey
+  and concurrent images stay at their original sizes while the spectral stack
+  keeps the source grid (for example 75x75) with everything outside the selected
+  ROI set to zero, so ODEMIS reproduces the same geometry as the original
+  acquisition.
+
+### Notes
+
+- Measured against ODEMIS: the viewer renders the whole spectral stack as one
+  image and treats zero as data, so the ROI cannot be made the only visible
+  region. A cropped stack with Plane PositionX/Y offsets was also tried; the
+  viewer reads the offsets but places the stack close to the centre, which makes
+  the ROI hard to locate. The zero-masked export was kept because it depends on
+  no position metadata.
+
 ## [1.1.0] - 2026-12-13
 
 ### Changed
