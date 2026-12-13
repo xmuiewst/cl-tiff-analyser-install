@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-12-13
+
+### Removed
+
+- The spectral-pages-only OME export. With ODEMIS support in place the two
+  meaningful layouts are the full acquisition and the ROI with SEM layers, so the
+  third radio button only invited the wrong choice. Numbers still leave through
+  the spectrum CSV.
+
 ## [1.7.0] - 2026-12-13
 
 ### Added
