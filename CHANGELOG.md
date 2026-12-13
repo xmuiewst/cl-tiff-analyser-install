@@ -4,6 +4,23 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-13
+
+### Added
+
+- File, View and Help menus. File carries Import, Export selected area and Quit;
+  View keeps Theme and gains a colour bar toggle; Help offers documentation,
+  shortcuts, issue reporting, the release page and About.
+- Panels are selectable. Clicking a map or spectrum highlights its border and the
+  status bar names it; Export then acts on that panel, disabling the entries that
+  do not apply.
+- The colour axis moved to the right control column with a gradient preview per
+  palette, applied to whichever map is selected.
+
+### Removed
+
+- Per-panel import buttons, export dropdowns and colour axis combos.
+
 ## [1.6.0] - 2026-12-13
 
 ### Changed
