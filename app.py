@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+import contextlib
 import sys
 import traceback
 from pathlib import Path
@@ -118,10 +120,8 @@ def _install_exception_hook() -> None:
             return
         detail = ''.join(traceback.format_exception(exc_type, exc_value, exc_tb))
         print(detail, file=sys.stderr)
-        try:
+        with contextlib.suppress(Exception):
             QMessageBox.critical(None, 'Unexpected error', detail[-1500:])
-        except Exception:
-            pass
     sys.excepthook = hook
 
 def _run_selftest() -> int:

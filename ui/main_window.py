@@ -6,11 +6,11 @@ from PyQt6.QtWidgets import (QApplication, QComboBox, QFileDialog, QGridLayout,
                              QGroupBox, QHBoxLayout, QLabel, QMainWindow,
                              QMessageBox, QProgressDialog, QPushButton, QSlider,
                              QSplitter, QVBoxLayout, QWidget)
-from core.colormaps import COLORMAP_OPTIONS, palette, visible_rgb
+from core.colormaps import visible_rgb
 from core.fitting import fit_multi_peak
 from core.geometry import clamp_bounds, crop_cube, line_scan_profile
-from core.mappings import (FWHM_METHODS, MAPPING_MODES, OperationCancelled,
-                           compute_mapping, is_band_dependent, is_fwhm_mode)
+from core.mappings import (OperationCancelled, compute_mapping,
+                           is_band_dependent, is_fwhm_mode)
 from core.processing import (DENOISE_OPTIONS, SMOOTHING_OPTIONS, apply_denoise,
                              denoise_statistics, hann_smooth)
 from core.reader import OdemisError, read_odemis_tiff
