@@ -1,0 +1,91 @@
+name: Build portable
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pyinstaller
+
+      - name: Self test (source)
+        run: |
+          python -c "import numpy, scipy, tifffile, imagecodecs, PIL; import matplotlib; matplotlib.use('Agg'); from PyQt6.QtCore import QT_VERSION_STR; print('deps ok', QT_VERSION_STR)"
+          python -c "import numpy as np, tifffile, tempfile, os; p=os.path.join(tempfile.gettempdir(),'t.tif'); a=(np.arange(64,dtype=np.uint16).reshape(8,8)*7); tifffile.imwrite(p,a,compression='lzw'); b=tifffile.imread(p); os.remove(p); assert np.array_equal(a,b); print('lzw ok')"
+
+      - name: Build with PyInstaller
+        shell: pwsh
+        run: |
+          $a = @(
+            'app.py',
+            '--name', 'ODEMIS-Analyser',
+            '--windowed', '--onedir', '--noconfirm',
+            '--distpath', 'dist',
+            '--workpath', 'build',
+            '--specpath', 'build',
+            '--icon', 'assets/app.ico',
+            '--add-data', 'assets;assets',
+            '--hidden-import', 'matplotlib.backends.backend_qtagg',
+            '--hidden-import', 'matplotlib.backends.backend_agg',
+            '--hidden-import', 'imagecodecs',
+            '--hidden-import', 'tifffile',
+            '--collect-all', 'PyQt6',
+            '--exclude-module', 'tkinter',
+            '--exclude-module', 'PyQt5',
+            '--exclude-module', 'PySide6'
+          )
+          $site = (python -c "import sysconfig;print(sysconfig.get_paths()['purelib'])")
+          foreach ($m in @('_imcd.pyd','_shared.pyd','_shared_cython.pyd','_tiff.pyd','_deflate.pyd','_zlib.pyd','_lzma.pyd','_bz2.pyd','_png.pyd')) {
+            $a += '--add-binary'
+            $a += (Join-Path $site "imagecodecs\$m") + ';imagecodecs'
+          }
+          python -m PyInstaller @a
+
+      - name: Verify bundled build
+        shell: pwsh
+        run: |
+          $exe = 'dist\ODEMIS-Analyser\ODEMIS-Analyser.exe'
+          if (-not (Test-Path $exe)) { throw 'exe missing' }
+          $p = Start-Process -FilePath $exe -ArgumentList '--selftest' -PassThru
+          Start-Sleep -Seconds 25
+          Get-Process ODEMIS-Analyser -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if (-not (Test-Path 'selftest-report.txt')) { throw 'selftest produced no report' }
+          Get-Content selftest-report.txt
+          $report = Get-Content selftest-report.txt -Raw
+          if ($report -notmatch 'passed (\d+)/(\d+)') { throw 'unreadable report' }
+          if ($Matches[1] -ne $Matches[2]) { throw 'selftest failures' }
+
+      - name: Package
+        shell: pwsh
+        run: |
+          Compress-Archive -Path 'dist\ODEMIS-Analyser\*' -DestinationPath 'ODEMIS-Analyser-portable.zip' -CompressionLevel Optimal
+          $h = (Get-FileHash 'ODEMIS-Analyser-portable.zip' -Algorithm SHA256).Hash.ToLower()
+          "SHA256 $h" | Out-File -FilePath 'ODEMIS-Analyser-portable.zip.sha256' -Encoding ascii
+          Get-Content 'ODEMIS-Analyser-portable.zip.sha256'
+
+      - name: Upload unsigned artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ODEMIS-Analyser-portable-unsigned
+          path: |
+            ODEMIS-Analyser-portable.zip
+            ODEMIS-Analyser-portable.zip.sha256
