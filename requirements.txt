@@ -1,5 +1,5 @@
 numpy>=1.26,<3
-scipy>=1.11
+scipy>=1.18.1
 matplotlib>=3.7
 tifffile>=2023.7.10
 imagecodecs>=2023.7.10,<=2026.3.6
