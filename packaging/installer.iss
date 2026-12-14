@@ -1,7 +1,7 @@
 ﻿; CL TIFF Analyser installer
 
 #define AppName "CL TIFF Analyser"
-#define AppVersion "4.1"
+#define AppVersion "4.2"
 #define AppPublisher "Wang Sentong, Xiamen University"
 #define AppURL "https://github.com/xmuiewst/cl-tiff-analyser-install"
 #define AppExeName "CL-Analyser.exe"
@@ -37,6 +37,13 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: unchecked
+
+[InstallDelete]
+; A build from before the rename may share this directory: the AppId is unchanged,
+; so Setup upgrades in place and keeps whatever the old version left behind.
+Type: files; Name: "{app}\ODEMIS-Analyser.exe"
+Type: files; Name: "{app}\odemis_tiff_analyser_setup.exe"
+Type: filesandordirs; Name: "{app}\_internal\ODEMIS-Analyser"
 
 [Files]
 Source: "..\dist\CL-Analyser\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
