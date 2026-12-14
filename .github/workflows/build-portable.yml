@@ -134,6 +134,20 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
           Get-ChildItem output
 
+      # Builds before 4.0 request odemis_tiff_analyser_setup.exe by name. The repo
+      # rename redirects, but the asset name does not, so every release ships both.
+      - name: Add the legacy asset name
+        shell: pwsh
+        run: |
+          $new = 'output/cl_tiff_analyser_setup.exe'
+          $old = 'output/odemis_tiff_analyser_setup.exe'
+          if (-not (Test-Path $new)) { throw 'installer missing' }
+          Copy-Item $new $old -Force
+          $a = (Get-FileHash $new -Algorithm SHA256).Hash
+          $b = (Get-FileHash $old -Algorithm SHA256).Hash
+          if ($a -ne $b) { throw 'legacy copy differs' }
+          Get-ChildItem output
+
       - name: Checksum installer
         shell: pwsh
         run: |
