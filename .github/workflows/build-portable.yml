@@ -39,7 +39,7 @@ jobs:
           $assetsArg = (Join-Path $root 'assets') + ';assets'
           $a = @(
             (Join-Path $root 'app.py'),
-            '--name', 'ODEMIS-Analyser',
+            '--name', 'CL-Analyser',
             '--windowed', '--onedir', '--noconfirm',
             '--distpath', (Join-Path $root 'dist'),
             '--workpath', (Join-Path $root 'build'),
@@ -65,7 +65,7 @@ jobs:
       - name: Slim the bundle
         shell: pwsh
         run: |
-          $d = 'dist\ODEMIS-Analyser'
+          $d = 'dist\CL-Analyser'
           $qt = Join-Path $d '_internal\PyQt6\Qt6'
           $qml = Join-Path $qt 'qml'
           if (Test-Path $qml) { Remove-Item -LiteralPath $qml -Recurse -Force }
@@ -102,11 +102,11 @@ jobs:
       - name: Verify bundled build
         shell: pwsh
         run: |
-          $exe = 'dist\ODEMIS-Analyser\ODEMIS-Analyser.exe'
+          $exe = 'dist\CL-Analyser\CL-Analyser.exe'
           if (-not (Test-Path $exe)) { throw 'exe missing' }
           $p = Start-Process -FilePath $exe -ArgumentList '--selftest' -PassThru
           Start-Sleep -Seconds 25
-          Get-Process ODEMIS-Analyser -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Get-Process CL-Analyser -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           if (-not (Test-Path 'selftest-report.txt')) { throw 'selftest produced no report' }
           Get-Content selftest-report.txt
           $report = Get-Content selftest-report.txt -Raw
@@ -116,10 +116,10 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          Compress-Archive -Path 'dist\ODEMIS-Analyser\*' -DestinationPath 'ODEMIS-Analyser-portable.zip' -CompressionLevel Optimal
-          $h = (Get-FileHash 'ODEMIS-Analyser-portable.zip' -Algorithm SHA256).Hash.ToLower()
-          "SHA256 $h" | Out-File -FilePath 'ODEMIS-Analyser-portable.zip.sha256' -Encoding ascii
-          Get-Content 'ODEMIS-Analyser-portable.zip.sha256'
+          Compress-Archive -Path 'dist\CL-Analyser\*' -DestinationPath 'CL-Analyser-portable.zip' -CompressionLevel Optimal
+          $h = (Get-FileHash 'CL-Analyser-portable.zip' -Algorithm SHA256).Hash.ToLower()
+          "SHA256 $h" | Out-File -FilePath 'CL-Analyser-portable.zip.sha256' -Encoding ascii
+          Get-Content 'CL-Analyser-portable.zip.sha256'
 
       - name: Build installer with Inno Setup
         shell: pwsh
@@ -145,9 +145,9 @@ jobs:
       - name: Upload unsigned artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ODEMIS-Analyser-portable-unsigned
+          name: CL-Analyser-portable-unsigned
           path: |
-            ODEMIS-Analyser-portable.zip
-            ODEMIS-Analyser-portable.zip.sha256
+            CL-Analyser-portable.zip
+            CL-Analyser-portable.zip.sha256
             output/*.exe
             output/*.sha256

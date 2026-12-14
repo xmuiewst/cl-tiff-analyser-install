@@ -1,10 +1,10 @@
-﻿; ODEMIS TIFF Analyser installer
+﻿; CL TIFF Analyser installer
 
-#define AppName "ODEMIS TIFF Analyser"
-#define AppVersion "3.7"
+#define AppName "CL TIFF Analyser"
+#define AppVersion "4.0"
 #define AppPublisher "Wang Sentong, Xiamen University"
-#define AppURL "https://github.com/xmuiewst/odemis-tiff-analyser-install"
-#define AppExeName "ODEMIS-Analyser.exe"
+#define AppURL "https://github.com/xmuiewst/cl-tiff-analyser-install"
+#define AppExeName "CL-Analyser.exe"
 
 [Setup]
 AppId={{8F3C5A2E-7B14-4D9A-A6E8-2C1F9D4B7E30}
@@ -20,7 +20,7 @@ DisableProgramGroupPage=yes
 DisableDirPage=no
 AllowNoIcons=yes
 OutputDir=..\output
-OutputBaseFilename=odemis_tiff_analyser_setup
+OutputBaseFilename=cl_tiff_analyser_setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -39,7 +39,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: unchecked
 
 [Files]
-Source: "..\dist\ODEMIS-Analyser\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\CL-Analyser\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"
