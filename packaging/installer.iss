@@ -1,7 +1,7 @@
 ﻿; CL TIFF Analyser installer
 
 #define AppName "CL TIFF Analyser"
-#define AppVersion "5.14"
+#define AppVersion "5.15"
 #define AppPublisher "Wang Sentong, Xiamen University"
 #define AppURL "https://github.com/xmuiewst/cl-tiff-analyser-install"
 #define AppExeName "CL-Analyser.exe"
